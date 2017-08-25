@@ -68,7 +68,8 @@ In this section we outline possible cost and reward functions for voting. The ba
 
 #### Backfeed
 
-In the backfeed protocol, we use a cost function, <img src="https://latex.codecogs.com/gif.latex?\Delta"> given by:
+In the backfeed protocol, we use a cost function, <img src="https://latex.codecogs.com/gif.latex?\Delta"> given by the following formulas.
+
 For the most recent voter of k votes,
 
 <img src="https://latex.codecogs.com/gif.latex?\Delta R_k=-s R_k \left(1- \left(\frac{V_k}{R}\right)^\alpha\right)">
