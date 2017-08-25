@@ -71,7 +71,7 @@ In this section we outline possible cost and reward functions for voting. The ba
 In the backfeed protocol, we use a cost function, <img src="https://latex.codecogs.com/gif.latex?\Delta> given by:
 For the most recent voter of k votes,
 
-<img src="https://latex.codecogs.com/gif.latex?\Delta R_k = -s R_k \left(1- left(\frac{V_k}{R}\right)^\alpha\right)">
+<img src="https://latex.codecogs.com/gif.latex?\Delta R_k = -s R_k \left(1- \left(\frac{V_k}{R}\right)^\alpha\right)">
 
 Where R_k is the reputation of the most recent voter, 0<=s<=1 is an arbitrary rescaling, V_k is the sum of the reputation of all users who voted on this tag, W_k is the sum of all the reputation of all the users who voted in the same way as the most recent vote, and R is the sum of all reputation of all voters in the system, and alpha is the skewness of the payout distribution for each value of reputation. We can always choose a distribution so alpha is 1 or 0, which makes for easier analysis. 
 
