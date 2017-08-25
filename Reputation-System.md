@@ -53,7 +53,7 @@ Users could, for example, be initially given "the benifet of the doubt" and awar
 
 If a voter loses C_n reputation per vote in perfect accordance with all other votes, and gains U_n reputation for their nth upvote in perfect accordance with all other votes, gains Q_n profit per upvote per upload,
 
-\sum_{n=1}^{N-1} U_n + Q_n - C_n < 0 
+<img src="https://latex.codecogs.com/gif.latex?\sum_{n=1}^{N-1} U_n + Q_n - C_n < 0">
 
 The user can bootstrap their reputation by uploading valued content. The first voters are then going to be early adopters who set forth a precedent for what makes for good content by voting it up, and thereby awarding the uploaders reputation that allows them to vote for other videos.
 
@@ -71,15 +71,15 @@ In this section we outline possible cost and reward functions for voting. The ba
 In the backfeed protocol, we use a cost function, $$\Delta$$ given by:
 For the most recent voter of k votes,
 
-$$\Delta R_k = -s R_k \left(1- left(\frac{V_k}{R}\right)^\alpha\right)$$
+<img src="https://latex.codecogs.com/gif.latex?\Delta R_k = -s R_k \left(1- left(\frac{V_k}{R}\right)^\alpha\right)">
 
 Where R_k is the reputation of the most recent voter, 0<=s<=1 is an arbitrary rescaling, V_k is the sum of the reputation of all users who voted on this tag, W_k is the sum of all the reputation of all the users who voted in the same way as the most recent vote, and R is the sum of all reputation of all voters in the system, and alpha is the skewness of the payout distribution for each value of reputation. We can always choose a distribution so alpha is 1 or 0, which makes for easier analysis. 
 
 For previous voters:
 
-\Delta R_i = \delta_{e_i,e_k} d R_k \frac{r_i}{W_k}
+<img src="https://latex.codecogs.com/gif.latex?\Delta R_i = \delta_{e_i,e_k} d R_k \frac{r_i}{W_k}">
 
-, where $$\delta_{e_i,e_k}$$ is 1 when votes e_i and e_j are equal, and 0 otherwise.
+, where <img src="https://latex.codecogs.com/gif.latex?\delta_{e_i,e_k}"> is 1 when votes e_i and e_k are equal, and 0 otherwise.
 
 This can be summarized as "the new voter loses a proportion of their reputation, possibly less so if they vote like other people, and all previous voters who voted teh same way gain reputation propotional to the contribution of their reputation to the total reputation staked on that vote.
 
@@ -87,7 +87,3 @@ This can be summarized as "the new voter loses a proportion of their reputation,
 To prevent a swarm of fake identities from bootstrapping their reputation from scratch, we can either not grant them any increase in reputation if their reputation is already greater than that of the uploader, or continuously rescale their increase in reputation such that it infinitesimally approaches that of the uploader. In either case, we would map the cost and reward functions through a nonlinear function. 
 
 In the case of a hard cutoff, we can leave $$\Delta R$$ unaltered when it will not boost the voter's reputation higher than the uploaders, and otherwise set the voter's reputation equal to the uploader's reputation. 
-
-[P_{v,n}]: http://chart.apis.google.com/chart?cht=tx&chl=H(k)=\{R_1, R_2,\dots,R_k\}
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=R_k
-[f3]: http://chart.apis.google.com/chart?cht=tx&chl=R^{\prime}_k
