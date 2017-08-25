@@ -68,7 +68,7 @@ In this section we outline possible cost and reward functions for voting. The ba
 
 #### Backfeed
 
-In the backfeed protocol, we use a cost function, <img src="https://latex.codecogs.com/gif.latex?$$\Delta$$> given by:
+In the backfeed protocol, we use a cost function, <img src="https://latex.codecogs.com/gif.latex?\Delta> given by:
 For the most recent voter of k votes,
 
 <img src="https://latex.codecogs.com/gif.latex?\Delta R_k = -s R_k \left(1- left(\frac{V_k}{R}\right)^\alpha\right)">
@@ -86,4 +86,4 @@ This can be summarized as "the new voter loses a proportion of their reputation,
 #### Uploader Reputation Ceiling
 To prevent a swarm of fake identities from bootstrapping their reputation from scratch, we can either not grant them any increase in reputation if their reputation is already greater than that of the uploader, or continuously rescale their increase in reputation such that it infinitesimally approaches that of the uploader. In either case, we would map the cost and reward functions through a nonlinear function. 
 
-In the case of a hard cutoff, we can leave $$\Delta R$$ unaltered when it will not boost the voter's reputation higher than the uploaders, and otherwise set the voter's reputation equal to the uploader's reputation. 
+In the case of a hard cutoff, we can leave the cost function unaltered when it will not boost the voter's reputation higher than the uploaders, and otherwise set the voter's reputation equal to the uploader's reputation. 
