@@ -1,6 +1,5 @@
 # Reputation System
 
-
 We want to be able to reach a decentralized consensus on the association of tags with content, and determine quality 
 
 For the puropses of Paratii video, reputation can be thought of as how representative a user's decisions are of other users of a given system. This can naturally justify why one user's vote should be weighed more than anothers. If one user can be thought of as twice as representative of other users, their vote should carry twice as much weight. 
@@ -30,8 +29,7 @@ The reputation change of the current and previous voters should be completely de
 
 In this section we will outline a series of increasingly complex attacks on a decentralized reputtaion system and explain how to mitigate each of them with correspondingly sophisticated reputation schemes. 
 
-The adversary's objective is to reap the benifets of producing highly valued content without actually producing highly valued content. The most vulnerable and commonly exploited aspect of decentralized networks is the sybil attack, in which the adversary creates and directs a swarm of fake identities to behave like an approving crowd.
-
+The adversary's objective is to reap the benefits of producing highly valued content without actually producing highly valued content. The most vulnerable and commonly exploited aspect of decentralized networks is the sybil attack, in which the adversary creates and directs a swarm of fake identities to behave like an approving crowd.
 
 To illustrate the most trivial attack on Paratii's video sharing service, let's briefly discuss the notion of someone voting for their own video. In this instance, someone uploads a video, upvotes their own video, and proceeds to profit off of their increase in reputation. This is obviously disallowed and has little real world effect, but this is the effect we are attempting to twart in its simplest form. Identities come and go on a decentralized network, and this makes it difficult to know monitor interactions, create a consistent notion of reputation, and create incentives that reward people of altruism. 
 
@@ -70,17 +68,17 @@ In this section we outline possible cost and reward functions for voting. The ba
 
 In the backfeed protocol, we use a cost function, <img src="https://latex.codecogs.com/gif.latex?\Delta"> given by the following formulas.
 
-For the most recent voter of k votes,
+For the most recent voter of k votes, the new voter loses some reputation, dR_k proportional to their current reputation:
 
-<img src="https://latex.codecogs.com/gif.latex?\Delta R_k=-s R_k \left(1- \left(\frac{V_k}{R}\right)^\alpha\right)">
+dR_k=-s R_k (1 - (V/R)^alpha)
 
-Where R_k is the reputation of the most recent voter, 0<=s<=1 is an arbitrary rescaling, V_k is the sum of the reputation of all users who voted on this tag, W_k is the sum of all the reputation of all the users who voted in the same way as the most recent vote, and R is the sum of all reputation of all voters in the system, and alpha is the skewness of the payout distribution for each value of reputation. We can always choose a distribution so alpha is 1 or 0, which makes for easier analysis. 
+Where R_k is the reputation of the most recent voter, 0<=s<=1 is an arbitrary rescaling, V_k is the sum of the reputation of all users who voted on this tag, W_k is the sum of all the reputation of all the users who voted in the same way as the most recent vote, and R is the sum of all reputation of all voters in the system, and alpha is the skewness of the payout distribution for each value of reputation. We can always choose a distribution so alpha is 1 or 0, which makes for easier analysis.
+
+To ensure conditions are satisfied such that
 
 For previous voters:
 
-<img src="https://latex.codecogs.com/gif.latex?\Delta R_i = \delta_{e_i,e_k} d R_k \frac{r_i}{W_k}">
-
-, where <img src="https://latex.codecogs.com/gif.latex?\delta_{e_i,e_k}"> is 1 when votes e_i and e_k are equal, and 0 otherwise.
+dR_i = 0 if they voted differently from the most recent voter, and otherwise dR_i = R_i/W_k, where R_i is the ith users reputation, and W_k is the reputation staked in the most recent voter's vote (including their vote).
 
 This can be summarized as "the new voter loses a proportion of their reputation, possibly less so if they vote like other people, and all previous voters who voted teh same way gain reputation propotional to the contribution of their reputation to the total reputation staked on that vote.
 
